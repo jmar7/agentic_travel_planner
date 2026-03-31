@@ -1,0 +1,55 @@
+models:
+  supervisor:  ${SUPERVISOR_MODEL_ID:-anthropic.claude-sonnet-4-5}
+  flight:      ${FLIGHT_AGENT_MODEL_ID:-anthropic.claude-haiku-3-5}
+  hotel:       ${HOTEL_AGENT_MODEL_ID:-anthropic.claude-haiku-3-5}
+  activities:  ${ACTIVITIES_AGENT_MODEL_ID:-anthropic.claude-haiku-3-5}
+  budget:      ${BUDGET_AGENT_MODEL_ID:-anthropic.claude-haiku-3-5}
+
+runtime:
+  port: 8080
+  session:
+    timeout_seconds: 1800       # 30-minute HITL timeout
+    max_concurrent_sessions: 50
+
+mcp_servers:
+  flights:
+    endpoint: ${FLIGHTS_MCP_ENDPOINT:-http://localhost:8001}
+  hotels:
+    endpoint: ${HOTELS_MCP_ENDPOINT:-http://localhost:8002}
+  places:
+    endpoint: ${PLACES_MCP_ENDPOINT:-http://localhost:8003}
+  weather:
+    endpoint: ${WEATHER_MCP_ENDPOINT:-http://localhost:8004}
+  currency:
+    endpoint: ${CURRENCY_MCP_ENDPOINT:-http://localhost:8005}
+
+memory:
+  provider: agentcore
+  namespace: travel-planner
+  short_term:
+    checkpointer: AgentCoreMemorySaver
+  long_term:
+    store: preference_profile
+    scope_by: traveler_id
+
+environment:
+  required:
+    - AWS_REGION
+    - AWS_ACCESS_KEY_ID
+    - AWS_SECRET_ACCESS_KEY
+  optional:
+    - SUPERVISOR_MODEL_ID
+    - FLIGHT_AGENT_MODEL_ID
+    - HOTEL_AGENT_MODEL_ID
+    - ACTIVITIES_AGENT_MODEL_ID
+    - BUDGET_AGENT_MODEL_ID
+    - FLIGHTS_MCP_ENDPOINT
+    - HOTELS_MCP_ENDPOINT
+    - PLACES_MCP_ENDPOINT
+    - WEATHER_MCP_ENDPOINT
+    - CURRENCY_MCP_ENDPOINT
+    - AMADEUS_API_KEY
+    - AMADEUS_API_SECRET
+    - GOOGLE_PLACES_API_KEY
+    - OPENWEATHER_API_KEY
+    - EXCHANGE_RATES_API_KEY

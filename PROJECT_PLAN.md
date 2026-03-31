@@ -114,6 +114,7 @@ User: "My flight got cancelled"
 | **Tools** | MCP Servers | Standardized tool protocol — each API gets its own MCP server |
 | **Memory** | AgentCore Memory + `AgentCoreMemorySaver` | Checkpointing for graph state + long-term preference extraction |
 | **Frontend** | React + Next.js | Chat interface + itinerary cards + interactive map |
+| **Speech I/O** | Amazon Nova Sonic via Bedrock | Bidirectional speech-to-speech; real-time voice interaction with the travel planner agent |
 | **APIs (prototype)** | Mock/free tiers | Amadeus self-service, Google Places, OpenWeather — avoid paid APIs for demo |
 
 ---
@@ -179,10 +180,11 @@ src/
 ### Phase 3 — Frontend + Disruption (1-2 weeks)
 
 - React chat UI with itinerary visualization
+- **Amazon Nova Sonic speech-to-speech** voice interface integrated into the chat UI
 - Disruption recovery workflow
 - Long-term memory (preference learning across sessions)
 - Deploy to AgentCore runtime (serverless)
-- **Demo:** full end-to-end vacation planning with rebooking
+- **Demo:** full end-to-end vacation planning with rebooking, including hands-free voice interaction
 
 **Additional scaffolding:**
 ```
@@ -190,12 +192,14 @@ frontend/
 ├── package.json
 ├── src/
 │   ├── components/
-│   │   ├── Chat.tsx               # Chat interface
+│   │   ├── Chat.tsx               # Chat interface (text + voice unified)
 │   │   ├── Itinerary.tsx          # Day-by-day cards
 │   │   ├── Map.tsx                # Interactive map
-│   │   └── ApprovalGate.tsx       # HITL confirmation UI
+│   │   ├── ApprovalGate.tsx       # HITL confirmation UI
+│   │   └── VoiceInterface.tsx     # Nova Sonic mic input + audio output + visual feedback
 │   ├── hooks/
-│   │   └── useAgent.ts            # WebSocket to AgentCore
+│   │   ├── useAgent.ts            # WebSocket to AgentCore
+│   │   └── useNovaSonic.ts        # Nova Sonic bidirectional streaming hook
 │   └── App.tsx
 └── next.config.js
 ```
